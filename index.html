@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Guide - 11-dars: Yakuniy Loyiha</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        body { background-color: #0F172A; color: #e2e8f0; font-family: 'Montserrat', sans-serif; scroll-behavior: smooth; }
+        .pdp-cyan { color: #00D1D1; }
+        .bg-pdp-cyan { background-color: #00D1D1; }
+        .border-pdp-cyan { border-color: #00D1D1; }
+
+        .glass-nav { background: rgba(15, 23, 42, 0.9); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(0, 209, 209, 0.1); }
+        .timeline-container { position: relative; padding-left: 2.5rem; }
+        .timeline-line { position: absolute; left: 15px; top: 0; bottom: 0; width: 2px; background: linear-gradient(to bottom, #00D1D1 0%, #1E293B 100%); }
+
+        .step-card { background: #1E293B; border: 1px solid #334155; transition: all 0.3s ease; position: relative; }
+        .step-card:hover { border-color: #00D1D1; box-shadow: 0 0 20px rgba(0, 209, 209, 0.05); transform: translateY(-2px); }
+        .step-dot { position: absolute; left: -2.9rem; top: 1.5rem; width: 16px; height: 16px; border-radius: 50%; background: #0F172A; border: 3px solid #00D1D1; z-index: 10; }
+
+        .code-container { background: #000; border-radius: 8px; padding: 1rem; padding-top: 3.5rem; font-family: 'Fira Code', monospace; position: relative; border: 1px solid #334155; overflow-x: auto; margin-bottom: 1rem; }
+        .code-header { position: absolute; top: 0; left: 0; right: 0; padding: 8px 16px; background: #1E293B; border-top-left-radius: 8px; border-top-right-radius: 8px; display: flex; justify-content: space-between; align-items: center; z-index: 10; border-bottom: 1px solid #334155; }
+        .code-header-left { display: flex; gap: 6px; align-items: center; }
+        .dot { width: 10px; height: 10px; border-radius: 50%; }
+
+        .copy-btn { color: #888; cursor: pointer; transition: 0.2s; background: rgba(255,255,255,0.1); padding: 4px 8px; border-radius: 4px; font-size: 12px; font-family: 'Montserrat', sans-serif;}
+        .copy-btn:hover { color: #00D1D1; background: rgba(0, 209, 209, 0.1); }
+
+        /* Syntax Highlighting & Strict Scroll */
+        pre { color: #abb2bf; overflow-x: auto; white-space: pre !important; font-size: 13px; font-family: 'Fira Code', monospace; display: block; width: 100%; margin: 0; padding-bottom: 8px;}
+        .c-kw { color: #c678dd; } .c-fn { color: #61afef; } .c-st { color: #98c379; }
+        .c-vr { color: #e06c75; } .c-cm { color: #5c6370; } .c-nu { color: #d19a66; } .c-op { color: #56b6c2; }
+        .highlight-box { background: rgba(0, 209, 209, 0.1); border-left: 3px solid #00D1D1; padding: 2px 8px; margin-left: -8px; display: block; min-width: max-content; box-sizing: border-box; }
+
+        ::-webkit-scrollbar { width: 6px; height: 8px; }
+        ::-webkit-scrollbar-thumb { background: #00D1D1; border-radius: 10px; }
+
+        .pdp-badge { background: rgba(0, 209, 209, 0.1); color: #00D1D1; padding: 4px 10px; border-radius: 6px; font-size: 11px; font-weight: 800; border: 1px solid rgba(0, 209, 209, 0.2); letter-spacing: 0.5px; }
+        .teacher-tip { background: rgba(234, 179, 8, 0.1); border-left: 4px solid #eab308; padding: 1rem; border-radius: 0 8px 8px 0; margin: 1rem 0; }
+    </style>
+</head>
+<body class="min-h-screen">
+
+    <!-- Header -->
+    <nav class="glass-nav fixed w-full top-0 z-50 h-16 flex items-center justify-between px-6">
+        <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-slate-800 border border-pdp-cyan flex items-center justify-center text-pdp-cyan shadow-[0_0_10px_rgba(0,209,209,0.2)]">
+                <i class="fas fa-chalkboard-teacher"></i>
+            </div>
+            <div>
+                <h1 class="font-bold text-white text-sm md:text-base leading-none">Teacher<span class="text-orange-400">Guide</span></h1>
+                <p class="text-[10px] text-gray-500 uppercase tracking-widest mt-1">11-dars: Yakuniy Loyiha (Amaliyot)</p>
+            </div>
+        </div>
+        <div class="flex items-center gap-2">
+            <div class="hidden md:flex flex-col text-right leading-none mr-2">
+                <span class="text-white font-black text-lg tracking-tighter">PDP</span>
+                <span class="pdp-cyan font-bold text-[10px] uppercase tracking-tighter">Junior</span>
+            </div>
+            <div class="w-10 h-10 bg-pdp-cyan rounded-full flex items-center justify-center shadow-[0_0_15px_rgba(0,209,209,0.3)]">
+                <div class="w-6 h-3 bg-slate-900 rounded-full flex items-center justify-center gap-1">
+                    <span class="pdp-cyan text-[8px] font-bold">&gt;_</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="pt-28 pb-20 px-4 md:px-8 max-w-4xl mx-auto">
+
+        <!-- Objective Section -->
+        <section class="mb-12 bg-gradient-to-br from-slate-800 to-slate-900 p-6 md:p-8 rounded-2xl border border-pdp-cyan/20 relative overflow-hidden shadow-2xl">
+            <div class="absolute -right-10 -top-10 text-9xl text-slate-700 opacity-20"><i class="fas fa-bullseye"></i></div>
+            <h2 class="text-2xl font-bold text-white mb-4 flex items-center gap-3 relative z-10">
+                <i class="fas fa-bullseye text-pdp-cyan"></i> Darsning maqsadi
+            </h2>
+            <p class="text-sm text-gray-300 mb-6 leading-relaxed relative z-10 max-w-2xl">Ushbu dars to'lig'icha amaliyot hisoblanadi. O'quvchilar o'tgan darsda boshlagan <b>Mega Bot</b> loyihasining qolgan funksiyalarini (QR Code, Remove BG) tizimga qo'shadilar hamda botni turli "bug" (xatolar) dan himoya qilishni <b>(try-except)</b> o'rganadilar.</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-gray-400 relative z-10">
+                <div class="flex gap-3 items-center bg-slate-800/50 p-3 rounded-lg"><i class="fas fa-check text-pdp-cyan"></i> <span>Mavjud kod arxitekturasini mustahkamlash.</span></div>
+                <div class="flex gap-3 items-center bg-slate-800/50 p-3 rounded-lg"><i class="fas fa-check text-pdp-cyan"></i> <span>API xatoliklarni ushlash (Error Handling).</span></div>
+                <div class="flex gap-3 items-center bg-slate-800/50 p-3 rounded-lg"><i class="fas fa-check text-pdp-cyan"></i> <span>QR Code va rasm qabul qiluvchi qismlarni State ga o'tkazish.</span></div>
+                <div class="flex gap-3 items-center bg-slate-800/50 p-3 rounded-lg"><i class="fas fa-check text-pdp-cyan"></i> <span>Yakuniy loyihani test qilish va prezentatsiyaga tayyorlash.</span></div>
+            </div>
+        </section>
+
+        <!-- Timeline Path -->
+        <div class="timeline-container">
+            <div class="timeline-line"></div>
+
+            <!-- STEP 1: Uyga vazifa tekshiruvi -->
+            <div class="mb-12 relative">
+                <div class="step-dot"></div>
+                <div class="step-card p-6 md:p-8 rounded-2xl shadow-xl">
+                    <div class="flex flex-wrap justify-between items-center mb-6 gap-4">
+                        <span class="pdp-badge flex items-center gap-2"><i class="far fa-clock"></i> 00:00 - 00:15 (15 daqiqa)</span>
+                        <div class="flex items-center gap-2 text-blue-400 font-bold text-sm bg-blue-400/10 px-4 py-1.5 rounded-full border border-blue-400/20">
+                            <i class="fas fa-tasks"></i> 1-qadam
+                        </div>
+                    </div>
+                    <h3 class="text-2xl font-bold text-white mb-4">Kod Revyusi (Code Review)</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed mb-4">
+                        O'quvchilarning Mega Bot papkalarini va <b>Tarjimon</b>, <b>Wikipedia</b> botlarining ishlashini ko'rib chiqing. Asosiy e'tiborni qismlarga (handlers) to'g'ri ajratilganiga qarating.
+                    </p>
+                    <div class="bg-slate-800/50 p-4 rounded-xl border border-slate-700/50 mb-4">
+                        <ul class="space-y-3 text-sm text-gray-300 list-none">
+                            <li class="flex items-center gap-3"><i class="fas fa-code-branch text-blue-400"></i> Barcha xizmatlar (Echo, Tarjimon, Wiki) asosiy menyudan to'g'ri o'tyaptimi?</li>
+                            <li class="flex items-center gap-3"><i class="fas fa-language text-purple-400"></i> Tarjimonda ikkala yo'nalish (UZ-EN, EN-UZ) ishlashiga ishonch hosil qiling.</li>
+                            <li class="flex items-center gap-3"><i class="fas fa-bug text-red-400"></i> Bir holatdan (State) boshqasiga o'tib ketib qolmayaptimi? Back ishlayaptimi?</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- STEP 2: Xatoliklarni ushlash -->
+            <div class="mb-12 relative">
+                <div class="step-dot"></div>
+                <div class="step-card p-6 md:p-8 rounded-2xl border-l-4 border-pdp-cyan shadow-xl">
+                    <div class="flex flex-wrap justify-between items-center mb-6 gap-4">
+                        <span class="pdp-badge flex items-center gap-2"><i class="far fa-clock"></i> 00:15 - 00:40 (25 daqiqa)</span>
+                        <div class="flex items-center gap-2 text-pdp-cyan font-bold text-sm bg-pdp-cyan/10 px-4 py-1.5 rounded-full border border-pdp-cyan/20">
+                            <i class="fas fa-shield-alt"></i> 2-qadam
+                        </div>
+                    </div>
+                    <h3 class="text-2xl font-bold text-white mb-6">Xatoliklarni oldini olish (Error Handling)</h3>
+
+                    <p class="text-sm text-gray-400 mb-6 leading-relaxed">
+                        API bilan ishlaganda (Wiki, Translator) internet yo'qligi yoki so'z topilmagani sababli bot xato (Error) berib to'xtab qolishi mumkin. <b>Try-except</b> bloklari orqali buning oldini olishni o'rgating.
+                    </p>
+
+                    <div class="mb-6">
+                        <h4 class="text-md font-bold text-white mb-2">Misol: Wikipedia da qidiruv topilmasa</h4>
+                        <div class="code-container">
+                            <div class="code-header">
+                                <div class="code-header-left"><div class="dot bg-red-500"></div><div class="dot bg-yellow-500"></div><div class="dot bg-green-500"></div><span class="text-[11px] text-gray-400 font-mono ml-2">handlers/wikipedia.py</span></div>
+                                <div class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i> Nusxa olish</div>
+                            </div>
+<pre><span class="c-op">@</span><span class="c-vr">router</span>.<span class="c-fn">message</span>(<span class="c-vr">WikiState</span>.<span class="c-vr">search</span>)
+<span class="c-kw">async def</span> <span class="c-fn">wiki_search_result</span>(<span class="c-vr">message</span>: types.Message):
+<span class="highlight-box">    <span class="c-kw">try</span>:</span>
+        <span class="c-cm"># API ga so'rov yuborish</span>
+        <span class="c-vr">result</span> <span class="c-op">=</span> <span class="c-vr">wikipedia</span>.<span class="c-fn">summary</span>(<span class="c-vr">message</span>.<span class="c-vr">text</span>, <span class="c-vr">sentences</span><span class="c-op">=</span><span class="c-nu">2</span>)
+        <span class="c-kw">await</span> <span class="c-vr">message</span>.<span class="c-fn">answer</span>(<span class="c-vr">result</span>)
+<span class="highlight-box mt-1">    <span class="c-kw">except</span> <span class="c-vr">Exception</span> <span class="c-kw">as</span> <span class="c-vr">e</span>:</span>
+        <span class="c-cm"># Agar xatolik bo'lsa, bot yiqilmasdan shu xabarni beradi</span>
+        <span class="c-kw">await</span> <span class="c-vr">message</span>.<span class="c-fn">answer</span>(<span class="c-st">"Kechirasiz, bunday ma'lumot topilmadi. Boshqa so'z kiriting:"</span>)</pre>
+                        </div>
+                    </div>
+
+                    <div class="teacher-tip mt-4">
+                        <h4 class="text-yellow-500 font-bold text-sm mb-1"><i class="fas fa-exclamation-triangle"></i> Muhim vazifa:</h4>
+                        <p class="text-xs text-yellow-200/80">O'quvchilarga ushbu <code>try-except</code> blokini <b>Tarjimon</b> botidagi funksiyalarga ham qo'shib chiqishni mustaqil topshiriq sifatida bering.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BREAK -->
+            <div class="mb-12 relative">
+                <div class="step-dot border-orange-400"></div>
+                <div class="bg-gradient-to-r from-orange-500/10 to-orange-500/5 border border-orange-500/20 p-5 rounded-2xl flex items-center justify-between shadow-[0_0_15px_rgba(249,115,22,0.05)]">
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-orange-500/20 rounded-full flex items-center justify-center">
+                            <i class="fas fa-gamepad text-xl text-orange-400"></i>
+                        </div>
+                        <div>
+                            <span class="block text-sm font-bold text-orange-300 uppercase tracking-widest">Tanaffus</span>
+                            <span class="text-xs text-orange-400/60">Ko'zlarni dam oldirish va yengil mashq</span>
+                        </div>
+                    </div>
+                    <span class="text-sm px-4 py-1.5 bg-orange-500/20 rounded-lg text-orange-400 font-bold tracking-widest border border-orange-500/30">00:40 - 00:45</span>
+                </div>
+            </div>
+
+            <!-- STEP 3: QR Code integratsiyasi -->
+            <div class="mb-12 relative">
+                <div class="step-dot border-purple-400"></div>
+                <div class="step-card p-6 md:p-8 rounded-2xl border-l-4 border-purple-500 shadow-xl">
+                    <div class="flex flex-wrap justify-between items-center mb-6 gap-4">
+                        <span class="pdp-badge flex items-center gap-2 bg-purple-500/10 text-purple-400 border-purple-500/30"><i class="far fa-clock"></i> 00:45 - 01:20 (35 daqiqa)</span>
+                        <div class="flex items-center gap-2 text-purple-400 font-bold text-sm bg-purple-400/10 px-4 py-1.5 rounded-full border border-purple-400/20">
+                            <i class="fas fa-qrcode"></i> 3-qadam
+                        </div>
+                    </div>
+                    <h3 class="text-2xl font-bold text-white mb-6">QR Code & Remove BG integratsiyasi</h3>
+
+                    <p class="text-sm text-gray-400 mb-6 leading-relaxed">
+                        Qolgan ikkita xizmatni ham State orqali loyihaga biriktiramiz. QR code faqat <code>F.text</code> ni kutishi kerak, Remove BG esa faqat <code>F.photo</code> ni kutishi lozim.
+                    </p>
+
+                    <h4 class="text-md font-bold text-white mb-3"><i class="fas fa-link mr-2"></i> QR Code uchun State va Handler</h4>
+
+                    <div class="code-container mb-6">
+                        <div class="code-header">
+                            <div class="code-header-left"><div class="dot bg-purple-500"></div><span class="text-[11px] text-gray-400 font-mono ml-2">handlers/qrcode.py</span></div>
+                            <div class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i> Nusxa olish</div>
+                        </div>
+<pre><span class="c-kw">class</span> <span class="c-fn">QRCodeState</span>(StatesGroup):
+    <span class="c-vr">link</span> <span class="c-op">=</span> <span class="c-fn">State</span>()
+
+<span class="c-op">@</span><span class="c-vr">router</span>.<span class="c-fn">message</span>(F.text <span class="c-op">==</span> <span class="c-st">"🔲 QR code bot"</span>)
+<span class="c-kw">async def</span> <span class="c-fn">qrcode_start</span>(<span class="c-vr">message</span>: types.Message, <span class="c-vr">state</span>: FSMContext):
+    <span class="c-kw">await</span> <span class="c-vr">message</span>.<span class="c-fn">answer</span>(<span class="c-st">"QR kod yasash uchun menga link yuboring:"</span>, <span class="c-vr">reply_markup</span><span class="c-op">=</span><span class="c-vr">back_keyboard</span>)
+    <span class="c-kw">await</span> <span class="c-vr">state</span>.<span class="c-fn">set_state</span>(<span class="c-vr">QRCodeState</span>.<span class="c-vr">link</span>)
+
+<span class="c-op">@</span><span class="c-vr">router</span>.<span class="c-fn">message</span>(<span class="c-vr">QRCodeState</span>.<span class="c-vr">link</span>)
+<span class="c-kw">async def</span> <span class="c-fn">generate_qr</span>(<span class="c-vr">message</span>: types.Message):
+    <span class="c-cm"># Avvalgi darslardagi QR yasash API si yoki qrcode kutubxonasi yoziladi</span>
+    <span class="c-kw">pass</span></pre>
+                    </div>
+
+                    <div class="bg-slate-800/50 p-5 rounded-2xl border-l-4 border-pink-500 flex items-start gap-4">
+                        <i class="fas fa-image text-3xl text-pink-500 mt-1"></i>
+                        <div>
+                            <h5 class="font-bold text-white text-md mb-2">Remove BG uchun vazifa:</h5>
+                            <p class="text-xs text-gray-400">Huddi shunday tizimni orqa fonni olib tashlovchi bot uchun qiling. Faqatgina handler <code>@router.message(RemoveBgState.photo, F.photo)</code> shaklida yozilishini o'quvchilardan talab qiling.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- STEP 4: Yakuniy Taomil -->
+            <div class="mb-12 relative">
+                <div class="step-dot border-green-500"></div>
+                <div class="step-card p-6 md:p-8 rounded-2xl border-t-4 border-green-500 bg-gradient-to-b from-green-500/5 to-transparent shadow-xl">
+                    <div class="flex flex-wrap justify-between items-center mb-6 gap-4">
+                        <span class="pdp-badge bg-green-500/10 text-green-400 border-green-500/30"><i class="far fa-clock"></i> 01:20 - Dars yakuni</span>
+                        <div class="flex items-center gap-2 text-green-400 font-bold text-sm bg-green-400/10 px-4 py-1.5 rounded-full border border-green-400/20">
+                            <i class="fas fa-check-double"></i> 4-qadam
+                        </div>
+                    </div>
+                    <h3 class="text-2xl font-bold text-white mb-6">Mega Botni Test Qilish (QA)</h3>
+
+                    <p class="text-sm text-gray-400 leading-relaxed mb-6">
+                        Barcha tizimlar qo'shilgach, o'quvchilar guruhlarga bo'linib, <b>bir-birlarining botlarini test qilishlari</b> kerak (QA - Quality Assurance jarayoni). Bu dasturlashdagi juda muhim bosqich hisoblanadi.
+                    </p>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                        <div class="bg-slate-800/50 p-4 rounded-xl border border-slate-700">
+                            <h5 class="font-bold text-green-400 text-sm mb-3"><i class="fas fa-clipboard-check mr-2"></i> Tekshirish ro'yxati (Checklist):</h5>
+                            <ul class="text-xs text-gray-300 space-y-2">
+                                <li class="flex items-start gap-2"><i class="fas fa-check-circle text-gray-600 mt-0.5"></i> <span>Bot to'xtab (Crash bo'lib) qolmayaptimi?</span></li>
+                                <li class="flex items-start gap-2"><i class="fas fa-check-circle text-gray-600 mt-0.5"></i> <span>"Back" hamma state'lardan ishlayaptimi?</span></li>
+                                <li class="flex items-start gap-2"><i class="fas fa-check-circle text-gray-600 mt-0.5"></i> <span>Rasm kutgan joyda rasm, matn kutgan joyda matn yuborilsa to'g'ri ishlayaptimi?</span></li>
+                                <li class="flex items-start gap-2"><i class="fas fa-check-circle text-gray-600 mt-0.5"></i> <span>Tarjimon bot tillar o'rtasida adashmayaptimi?</span></li>
+                            </ul>
+                        </div>
+
+                        <div class="bg-slate-800/50 p-4 rounded-xl border border-slate-700 flex flex-col justify-center items-center text-center">
+                            <i class="fab fa-github text-4xl text-white mb-3"></i>
+                            <h5 class="font-bold text-white text-sm mb-2">Loyihani taqdim etish</h5>
+                            <p class="text-xs text-gray-400">Hamma xatolar to'g'rilangach, loyihani GitHubga push qilish va Readme file yozishni tayinlang.</p>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 pt-6 border-t border-slate-800 text-center">
+                        <p class="text-sm text-green-300 bg-green-500/10 inline-block px-4 py-2 rounded-lg border border-green-500/20 font-medium"><i class="fas fa-trophy mr-2"></i> Katta bo'lim yakunlandi! O'quvchilarni o'zlarining ilk murakkab Aiogram botlari bilan tabriklang.</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="py-8 text-center text-gray-500 text-xs border-t border-slate-800 bg-slate-900/50">
+        <p class="font-bold tracking-widest">&copy; 2026 PDP JUNIOR | ACADEMIC DEPARTMENT</p>
+        <p class="mt-2 text-[10px] text-gray-600">Bu qo'llanma o'qituvchilarning darsni sifatli olib borishi uchun maxsus tayyorlangan.</p>
+    </footer>
+
+    <script>
+        async function copyCode(btn) {
+            const container = btn.closest('.code-container');
+            const pre = container.querySelector('pre');
+            const text = pre.innerText;
+
+            try {
+                // Zamonaviy Clipboard API
+                await navigator.clipboard.writeText(text);
+
+                const originalHtml = btn.innerHTML;
+                btn.innerHTML = '<i class="fas fa-check text-green-400"></i> Nusxalandi';
+                btn.classList.add('text-green-400');
+
+                setTimeout(() => {
+                    btn.innerHTML = originalHtml;
+                    btn.classList.remove('text-green-400');
+                }, 2000);
+            } catch (err) {
+                console.error('Nusxalashda xatolik:', err);
+            }
+        }
+    </script>
+</body>
+</html>
